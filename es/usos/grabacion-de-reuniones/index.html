@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mejorar la grabación de una reunión: voces claras y niveladas</title>
+<meta name="description" content="Cómo mejorar la grabación de una reunión hecha con el móvil: una capa por persona, igualar voces lejanas, quitar el ruido de sala y exportar para transcribir.">
+<link rel="canonical" href="https://soundlayers.app/es/usos/grabacion-de-reuniones/">
+<link rel="alternate" hreflang="en" href="https://soundlayers.app/uses/meeting-recording/"><link rel="alternate" hreflang="de" href="https://soundlayers.app/de/anwendungen/meeting-aufnahme/"><link rel="alternate" hreflang="es" href="https://soundlayers.app/es/usos/grabacion-de-reuniones/"><link rel="alternate" hreflang="fr" href="https://soundlayers.app/fr/usages/enregistrement-de-reunion/"><link rel="alternate" hreflang="x-default" href="https://soundlayers.app/uses/meeting-recording/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SoundLayers">
+<meta property="og:url" content="https://soundlayers.app/es/usos/grabacion-de-reuniones/">
+<meta property="og:title" content="Mejorar la grabación de una reunión: voces claras y niveladas">
+<meta property="og:description" content="Cómo mejorar la grabación de una reunión hecha con el móvil: una capa por persona, igualar voces lejanas, quitar el ruido de sala y exportar para transcribir.">
+<meta property="og:image" content="https://soundlayers.app/assets/img/og.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mejorar la grabación de una reunión: voces claras y niveladas">
+<meta name="twitter:description" content="Cómo mejorar la grabación de una reunión hecha con el móvil: una capa por persona, igualar voces lejanas, quitar el ruido de sala y exportar para transcribir.">
+<meta name="twitter:image" content="https://soundlayers.app/assets/img/og.jpg">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/manifest.json">
+
+<style>:root {
+  color-scheme: dark;
+  --bg: #0b0c10; --card: #14161d; --ink: #eef0f6; --muted: #a2a8b8; --line: #262a36; --soft: #10121a;
+  --link: #7fdcc9; --grad: linear-gradient(135deg, #8b8dff, #4fd1c5); --on-brand: #0b0c10;
+  --btn-shadow: 0 8px 28px rgba(110,140,255,.30); --card-shadow: 0 14px 40px rgba(0,0,0,.45); --phone-shadow: 0 30px 70px rgba(0,0,0,.6);
+  --glass: rgba(11,12,16,.85); --radius: 18px;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hero-bg: radial-gradient(900px 520px at 5% -10%, rgba(120,110,255,.28) 0, transparent 60%), radial-gradient(800px 520px at 100% 10%, rgba(79,209,197,.20) 0, transparent 60%), #0b0c10;
+  --band: linear-gradient(135deg, #2b2a6b, #134e4a); --band-soft: linear-gradient(135deg, rgba(139,141,255,.16), rgba(79,209,197,.12)); --band-soft-2: linear-gradient(135deg, rgba(79,209,197,.14), rgba(139,141,255,.08));
+  --note-bg: rgba(250,204,21,.08); --note-line: rgba(250,204,21,.28); --stage: #07080b; --stage-ink: #8b8dff;
+}
+.top .get { background: var(--grad); color: var(--on-brand) !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+h1, h2 { font-family: var(--display); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 760px; }
+[hidden] { display: none !important; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: var(--glass); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.top nav { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+.top nav a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
+.top nav a:hover { color: var(--link); }
+.top .get { white-space: nowrap; background: var(--ink); color: var(--bg) !important; padding: 8px 14px; border-radius: 999px; }
+.lang { font-size: .9rem; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; background: var(--card); color: var(--ink); }
+@media (max-width: 860px) { .top nav .hide-sm, .top .lang { display: none; } .top nav { gap: 10px; } .top .get { padding: 7px 12px; font-size: .9rem; } }
+
+/* hero */
+.hero { background: var(--hero-bg); padding: 44px 0 60px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; margin: 16px 0 14px; }
+.hero .sub { font-size: 1.15rem; color: var(--muted); max-width: 560px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px; }
+.badge { display: inline-block; }
+.badge img { height: 54px; width: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--grad); color: var(--on-brand); box-shadow: var(--btn-shadow); }
+.btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: .92rem; border-radius: 10px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.compat { margin-top: 14px; font-size: .88rem; color: var(--muted); }
+.qr { display: none; align-items: center; gap: 12px; margin-top: 22px; font-size: .88rem; color: var(--muted); }
+.qr img { width: 84px; height: 84px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 4px; }
+@media (min-width: 900px) and (hover: hover) { .qr { display: flex; } }
+.phones { position: relative; height: 580px; max-width: 470px; margin: 0 auto; width: 100%; }
+.phones img { position: absolute; width: 250px; border-radius: 30px; box-shadow: var(--phone-shadow); border: 1px solid var(--line); }
+.phones .p1 { left: 0; top: 0; z-index: 2; }
+.phones .p2 { right: 0; top: 60px; transform: rotate(4deg); }
+@media (max-width: 860px) {
+  .hero { padding: 22px 0 40px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .hero h1 { margin-top: 12px; }
+  .hero .sub { font-size: 1.02rem; }
+  .phones { height: 440px; max-width: 360px; }
+  .phones img { width: 190px; border-radius: 24px; }
+}
+
+/* sections */
+section { padding: 64px 0; }
+section.alt { background: var(--soft); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 14px; }
+h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 720px; margin-bottom: 28px; }
+.center { text-align: center; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media (max-width: 860px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card p { color: var(--muted); }
+.num { width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: var(--on-brand); display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; }
+.shots img:first-child { margin-left: auto; } .shots img:last-child { margin-right: auto; }
+.shots img { width: 220px; flex: 0 0 auto; border-radius: 26px; border: 1px solid var(--line); scroll-snap-align: center; box-shadow: var(--card-shadow); }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--link); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); margin-top: 8px; }
+.cta-band { background: var(--band); color: #fff; border-radius: 24px; padding: 40px 28px; text-align: center; }
+.cta-band p { opacity: .85; margin-bottom: 20px; }
+.cta-band .ctas { justify-content: center; }
+.cta-band .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.privacy-band { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px; }
+.privacy-band ul { list-style: none; display: grid; gap: 10px; }
+.privacy-band li { padding-left: 30px; position: relative; }
+.privacy-band li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font-size: .8rem; display: grid; place-items: center; font-weight: 700; }
+@media (max-width: 760px) { .privacy-band { grid-template-columns: 1fr; padding: 24px; } }
+
+/* gallery of real app designs */
+.tgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.tcard { margin: 0; text-decoration: none; color: var(--ink); }
+.tcard img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: var(--card-shadow); transition: transform .15s; border: 1px solid var(--line); }
+a.tcard:hover img { transform: translateY(-3px); }
+.tcard figcaption, .tcard span { display: block; font-size: .85rem; font-weight: 600; margin-top: 7px; text-align: center; }
+@media (max-width: 960px) { .tgrid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .tgrid { grid-template-columns: repeat(3, 1fr); gap: 10px; } .tcard span { font-size: .78rem; } }
+
+/* cards with thumbnails */
+.ucards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 960px) { .ucards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ucards { grid-template-columns: 1fr; } }
+.ucards a { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-decoration: none; color: var(--ink); font-weight: 700; transition: border-color .2s; }
+.ucards a:hover { border-color: var(--link); }
+.ucards img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: 0 0 56px; }
+.ucards span span { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: 2px; }
+.brands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.brands a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); font-weight: 700; transition: border-color .2s, transform .2s; }
+.brands a span { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.brands a:hover { border-color: var(--link); transform: translateY(-2px); }
+@media (max-width: 860px) { .brands { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .brands { grid-template-columns: 1fr; } }
+.quiz-band { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--band-soft); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+.quiz-band p { color: var(--muted); }
+.quiz-band.b2 { background: var(--band-soft-2); }
+.grid2 > .quiz-band { flex-direction: column; align-items: flex-start; justify-content: space-between; }
+
+/* article pages */
+.article { padding: 36px 0 24px; }
+.crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 14px; }
+.crumbs a { color: var(--muted); }
+.article h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; }
+.article .intro { font-size: 1.15rem; color: var(--muted); }
+.with-hero { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: center; }
+.art-hero { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: var(--card-shadow); border: 1px solid var(--line); }
+@media (max-width: 640px) { .with-hero { grid-template-columns: 1fr 92px; gap: 14px; align-items: start; } .art-hero { width: 92px; height: 92px; border-radius: 16px; margin-top: 34px; } .with-hero figcaption { display: none; } }
+.prose h2 { margin-top: 40px; font-size: 1.6rem; }
+.prose h3 { margin-top: 22px; }
+.prose p, .prose ul, .prose ol { margin: 12px 0; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin: 6px 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .95rem; }
+.prose th, .prose td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { background: var(--soft); }
+.table-scroll { overflow-x: auto; }
+.checks { list-style: none; padding: 0 !important; counter-reset: c; }
+.checks li { counter-increment: c; position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--line); border-radius: 14px; margin: 12px 0 !important; background: var(--card); }
+.checks li::before { content: counter(c); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+.checks li b { display: block; }
+.note-box { background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 14px; padding: 14px 16px; margin: 20px 0; font-size: .95rem; }
+.inline-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 28px 0; }
+.inline-cta p { flex: 1 1 260px; margin: 0 !important; font-weight: 600; }
+
+/* tools */
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--card-shadow); }
+.tool .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.tool label.f { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--muted); flex: 1 1 150px; }
+.tool select, .tool input[type=number], .tool input[type=color] { min-height: 44px; font: inherit; color: var(--ink); padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); width: 100%; }
+.tool input[type=color] { padding: 4px; }
+.tool input[type=range] { width: 100%; accent-color: var(--link); }
+.tool .stage { position: relative; background: var(--stage); border-radius: 16px; overflow: hidden; margin: 14px auto 0; display: grid; place-items: center; min-height: 260px; }
+.tool canvas { display: block; max-width: 100%; height: auto; }
+.tool .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stage-ink); font-weight: 600; text-align: center; padding: 20px; }
+.tool .msg { font-size: .9rem; color: var(--muted); margin-top: 10px; }
+.tool .hint { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+.layouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; margin-top: 14px; }
+.layouts button { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); padding: 5px; cursor: pointer; }
+.layouts button[aria-pressed="true"] { border-color: var(--link); }
+.layouts svg { width: 100%; height: 100%; display: block; }
+.slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+.slides a { display: block; text-decoration: none; color: var(--muted); font-size: .8rem; text-align: center; }
+.slides img { width: 100%; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 4px; }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upsell { margin-top: 18px; padding: 18px; border-radius: 16px; background: var(--band-soft); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.upsell strong { flex: 1 1 260px; font-size: 1.02rem; }
+.qr-mini { display: none; align-items: center; gap: 10px; font-size: .82rem; color: var(--muted); }
+.qr-mini img { width: 72px; height: 72px; background: #fff; border-radius: 8px; padding: 3px; }
+@media (min-width: 900px) and (hover: hover) { .qr-mini { display: flex; } }
+.wave { width: 100%; height: 120px; display: block; background: var(--stage); border-radius: 12px; cursor: crosshair; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; color: var(--muted); margin-top: 10px; }
+.meta b { color: var(--ink); }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: .92rem; color: var(--muted); }
+footer .cols { display: flex; flex-wrap: wrap; gap: 28px 48px; justify-content: space-between; }
+footer ul { list-style: none; }
+footer li { margin: 6px 0; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--link); }
+footer .h { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+/* legal pages */
+.legal h2 { font-size: 1.25rem; margin-top: 28px; }
+.legal p { margin: 10px 0; color: var(--ink); }
+
+/* sticky mobile CTA */
+.sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: none; }
+.sticky-cta a { width: 100%; }
+@media (max-width: 760px) { .sticky-cta.show { display: block; } body { padding-bottom: 80px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://soundlayers.app/es/"}, {"@type": "ListItem", "position": 2, "name": "Usos", "item": "https://soundlayers.app/es/usos/"}, {"@type": "ListItem", "position": 3, "name": "Mejorar la grabación de una reunión"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo hago que se oiga a quien estaba lejos del móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Con Speaker Layers esa persona tendrá su propia capa; súbele la ganancia en dB y baja las voces cercanas."}}, {"@type": "Question", "name": "¿Se sube la reunión a algún servidor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo el procesamiento se hace en tu móvil y no necesitas conexión a internet ni cuenta."}}, {"@type": "Question", "name": "¿Qué formato exporto para transcribir?", "acceptedAnswer": {"@type": "Answer", "text": "WAV conserva toda la calidad, lo que suele ayudar a las herramientas de transcripción. M4A ocupa menos para compartir."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mejorar la grabación de una reunión: voces claras y niveladas", "description": "Cómo mejorar la grabación de una reunión hecha con el móvil: una capa por persona, igualar voces lejanas, quitar el ruido de sala y exportar para transcribir.", "inLanguage": "es", "dateModified": "2026-12-13", "mainEntityOfPage": "https://soundlayers.app/es/usos/grabacion-de-reuniones/", "image": "https://soundlayers.app/assets/img/thumb-speakers.webp", "author": {"@type": "Organization", "name": "SoundLayers", "url": "https://soundlayers.app/"}, "publisher": {"@type": "Organization", "name": "SoundLayers", "logo": {"@type": "ImageObject", "url": "https://soundlayers.app/assets/img/icon-512.png"}}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/es/"><img src="/assets/img/icon-64.png" alt="" width="32" height="32">SoundLayers</a>
+<nav><a class="hide-sm" href="/es/funciones/">Funciones</a>
+<a class="hide-sm" href="/es/usos/">Usos</a>
+<a class="hide-sm" href="/es/guias/">Guías</a>
+<a class="hide-sm" href="/es/quitar-voz/">Quitar voz gratis</a>
+<select class="lang" aria-label="Language"><option value="/uses/meeting-recording/">English</option><option value="/de/anwendungen/meeting-aufnahme/">Deutsch</option><option value="/es/usos/grabacion-de-reuniones/" selected>Español</option><option value="/fr/usages/enregistrement-de-reunion/">Français</option></select>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=es&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-nav-es" rel="noopener">Descargar la app</a>
+</nav></div></header>
+<main>
+<section class="article" data-hero><div class="wrap narrow with-hero">
+<div><nav class="crumbs"><a href="/es/">Inicio</a> › <a href="/es/usos/">Usos</a> › Mejorar la grabación de una reunión</nav>
+<h1>Mejorar la grabación de una reunión</h1>
+<p class="intro">En una reunión grabada con un móvil sobre la mesa, unas voces se oyen bien y otras apenas se entienden. Separar a cada persona en su capa permite igualarlas y obtener una grabación fácil de escuchar o transcribir.</p>
+<p style="font-size:.85rem;color:var(--muted);margin-top:10px">Actualizado: 2026-12-13</p></div><figure style="margin:0"><img class="art-hero" src="/assets/img/thumb-speakers.webp" alt="Pantalla de la app SoundLayers" width="400" height="400"><figcaption style="font-size:.75rem;color:var(--muted);margin-top:6px;max-width:200px">Pantalla de la app SoundLayers</figcaption></figure>
+</div></section>
+
+<section style="padding-top:24px"><div class="wrap narrow prose">
+<h2>Por qué las reuniones suenan tan irregulares</h2>
+<p>El móvil sobre la mesa está cerca de una o dos personas y lejos del resto. Además, las salas de reuniones suelen ser estancias con paredes lisas y mucho eco, con el zumbido del aire acondicionado o el proyector de fondo. Al escuchar la grabación tienes que subir el volumen para entender a quien está al fondo y bajarlo cuando habla quien está al lado del teléfono.</p>
+<h2>La solución: una capa por persona</h2>
+<p><b>Speaker Layers</b> detecta cuántas personas hablan y crea una capa para cada una con los fragmentos en los que interviene, más una capa de fondo. En la pantalla del proyecto verás cada capa con su forma de onda, el botón <b>S</b> para escucharla en solo, el botón de altavoz para silenciarla y un control de ganancia en dB.</p>
+<h2>Paso a paso</h2>
+<ol>
+<li>Importa el audio de la reunión, o el vídeo si la grabaste con cámara.</li>
+<li>Elige <b>Speaker Layers</b>. Deja que detecte el número de personas o indícalo tú si lo sabes.</li>
+<li>Escucha unos segundos de cada capa en solo para identificar quién es quién.</li>
+<li>Sube las voces lejanas (por ejemplo +6 dB) y baja las cercanas (por ejemplo -3 dB).</li>
+<li>Baja o silencia la capa de fondo para quitar el aire acondicionado y el ruido de sala.</li>
+<li>Aplica un compresor suave y un limitador para que no haya saltos de volumen.</li>
+<li>Exporta en M4A para compartir con el equipo o en WAV si vas a pasar el audio por una herramienta de transcripción.</li>
+</ol>
+<h2>Consejos para la próxima reunión</h2>
+<ol class="checks">
+<li><b>Móvil en el centro</b> de la mesa, no junto a quien organiza.</li>
+<li><b>Sobre una superficie blanda</b> como un cuaderno o una funda: evita que los golpes en la mesa se transmitan al micrófono.</li>
+<li><b>Modo avión o no molestar</b> para que las notificaciones no interrumpan la grabación.</li>
+<li><b>Una persona habla cada vez:</b> mejora la separación y también la reunión.</li>
+<li><b>Apaga ventiladores</b> y cierra la puerta si hay ruido en el pasillo.</li>
+</ol>
+<h2>Para el acta o la transcripción</h2>
+<p>Si la grabación va a servir para redactar el acta, no necesitas ambiente: silencia el fondo y deja todas las voces a un nivel parecido. Las capas por persona también ayudan a revisar rápidamente qué dijo cada uno, porque puedes escuchar en solo solo las intervenciones de una persona.</p>
+<h2>Cuando la gente habla a la vez</h2>
+<p>Las discusiones animadas tienen solapamientos. La separación de voces superpuestas se ocupa de esos momentos con dos voces coincidiendo, o de dos o tres personas que hablan durante toda la grabación. Con más personas a la vez, el resultado será parcial: los resultados dependen de la grabación.</p>
+<h2>Privacidad y consentimiento</h2>
+<p>Avisa a todos los asistentes de que la reunión se va a grabar y para qué. Las reuniones suelen contener información interna, así que es una ventaja que SoundLayers procese todo en el móvil: no hay subida a la nube, no hay cuenta y la app no recopila datos. La grabación se queda donde tú la guardes.</p>
+<div class="inline-cta"><p>¿Quieres hacerlo en tu móvil? SoundLayers lo hace con IA en el dispositivo y no se sube nada.</p><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=es&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-inline-es-usos-grabacion-de-reuniones" rel="noopener">Descargar SoundLayers</a></div>
+<p class="note-box">Los resultados dependen de la grabación; ninguna herramienta puede garantizar que un sonido se elimine o se aísle por completo. Procesa solo audio que tengas derecho a usar.</p>
+<div id="faq"><h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Cómo hago que se oiga a quien estaba lejos del móvil?</summary><p>Con Speaker Layers esa persona tendrá su propia capa; súbele la ganancia en dB y baja las voces cercanas.</p></details><details><summary>¿Se sube la reunión a algún servidor?</summary><p>No. Todo el procesamiento se hace en tu móvil y no necesitas conexión a internet ni cuenta.</p></details><details><summary>¿Qué formato exporto para transcribir?</summary><p>WAV conserva toda la calidad, lo que suele ayudar a las herramientas de transcripción. M4A ocupa menos para compartir.</p></details></div></div>
+</div></section>
+<section class="alt"><div class="wrap"><h2>Sigue leyendo</h2><div style="margin-top:20px"><div class="ucards"><a href="/es/funciones/separar-hablantes/"><img src="/assets/img/thumb-speakers.webp" alt="" width="56" height="56" loading="lazy"><span>Separar hablantes en capas<span>Separa a las personas de una reunión, entrevista o pódcast en capas: una por…</span></span></a><a href="/es/funciones/separar-voces-superpuestas/"><img src="/assets/img/thumb-speakers.webp" alt="" width="56" height="56" loading="lazy"><span>Separar voces superpuestas<span>Cuando dos o tres personas hablan al mismo tiempo, un modelo en el móvil separa…</span></span></a><a href="/es/guias/privacidad-del-audio/"><img src="/assets/img/thumb-presets.webp" alt="" width="56" height="56" loading="lazy"><span>Privacidad al editar audio<span>Por qué importa la privacidad al editar audio: qué pasa al subir grabaciones a…</span></span></a></div></div></div></section>
+<section><div class="wrap"><div class="cta-band">
+<h2>¿Listo para notar la diferencia?</h2><p>Voces limpias, una capa por persona y separación de música, todo en tu móvil.</p>
+<div class="ctas"><a class="badge" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=es&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-bottom-es-usos-grabacion-de-reuniones" rel="noopener"><img src="/assets/img/google-play-es.png" alt="Disponible en Google Play" width="171" height="54" style="height:54px;width:auto"></a><a class="btn btn-ghost" href="/es/">Volver al inicio</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap cols">
+<div><div class="h">App</div><ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=es&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-footer-es" rel="noopener">Google Play</a></li>
+<li><a href="/es/quitar-voz/">Quitar la voz de una canción gratis</a></li>
+<li><a href="/es/cortar-audio/">Cortar audio gratis</a></li>
+</ul>
+<div class="h" style="margin-top:14px">Idioma</div><ul><li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/es/" hreflang="es">Español</a></li><li><a href="/fr/" hreflang="fr">Français</a></li></ul></div>
+<div><div class="h">Funciones</div><ul><li><a href="/es/funciones/limpiar-voz/">Limpiar la voz con IA</a></li><li><a href="/es/funciones/separar-hablantes/">Separar hablantes en capas</a></li><li><a href="/es/funciones/separar-voces-superpuestas/">Separar voces superpuestas</a></li><li><a href="/es/funciones/separar-voz-y-musica/">Separar la voz y la música de una canción</a></li><li><a href="/es/funciones/detectar-sonidos/">Detectar sonidos en una grabación</a></li><li><a href="/es/funciones/quitar-ruido-de-video/">Quitar el ruido de un vídeo</a></li><li><a href="/es/funciones/ecualizador-y-compresor/">Ecualizador, compresor y efectos de audio</a></li><li><a href="/es/funciones/editor-de-audio-sin-conexion/">Editor de audio sin conexión</a></li></ul></div>
+<div><div class="h">Usos y guías</div><ul><li><a href="/es/usos/audio-para-podcast/">Mejorar el audio de tu pódcast</a></li><li><a href="/es/usos/grabar-entrevistas/">Grabar y limpiar entrevistas</a></li><li><a href="/es/usos/grabacion-de-reuniones/">Mejorar la grabación de una reunión</a></li><li><a href="/es/usos/ruido-de-viento/">Quitar el ruido de viento</a></li><li><a href="/es/usos/sonido-de-vlog/">Mejorar el sonido de tus vlogs</a></li><li><a href="/es/usos/grabar-clases/">Grabar clases y mejorar el audio</a></li><li><a href="/es/usos/hacer-pista-karaoke/">Hacer una pista de karaoke</a></li><li><a href="/es/guias/quitar-ruido-de-fondo/">Cómo quitar el ruido de fondo de un audio</a></li><li><a href="/es/guias/m4a-o-wav/">M4A o WAV: qué formato elegir</a></li><li><a href="/es/guias/grabar-mejor-audio-con-el-movil/">Cómo grabar mejor audio con el móvil</a></li><li><a href="/es/guias/limpieza-ia-vs-reduccion-de-ruido/">Limpieza de voz con IA frente a reducción de ruido</a></li><li><a href="/es/guias/privacidad-del-audio/">Privacidad al editar audio</a></li></ul></div>
+<div><div class="h">Legal</div><ul>
+<li><a href="/privacy-policy/">Política de privacidad</a></li>
+<li><a href="/terms-of-use/">Condiciones de uso</a></li>
+<li><a href="mailto:support@asilarslan.com">Soporte</a></li></ul>
+<p style="margin-top:12px">© 2026 SoundLayers</p>
+<p style="margin-top:8px;max-width:260px;font-size:.82rem">Los resultados dependen de la grabación; ninguna herramienta puede garantizar que un sonido se elimine o se aísle por completo. Procesa solo audio que tengas derecho a usar.</p></div>
+</div></footer>
+<div class="sticky-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=es&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-sticky-es-usos-grabacion-de-reuniones" rel="noopener">Descargar SoundLayers</a></div>
+<script src="/assets/site.js?v=d6187268" defer></script>
+</body>
+</html>

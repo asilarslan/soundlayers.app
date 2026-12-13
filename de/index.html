@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoundLayers: Hintergrundgeräusche entfernen &amp; Stimme verbessern</title>
+<meta name="description" content="Hintergrundgeräusche aus Sprache entfernen, Sprecher auf eigene Spuren legen und Gesang von Musik trennen – mit KI direkt auf deinem Android-Handy, ohne Upload.">
+<link rel="canonical" href="https://soundlayers.app/de/">
+<link rel="alternate" hreflang="en" href="https://soundlayers.app/"><link rel="alternate" hreflang="de" href="https://soundlayers.app/de/"><link rel="alternate" hreflang="es" href="https://soundlayers.app/es/"><link rel="alternate" hreflang="fr" href="https://soundlayers.app/fr/"><link rel="alternate" hreflang="x-default" href="https://soundlayers.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b0c10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SoundLayers">
+<meta property="og:url" content="https://soundlayers.app/de/">
+<meta property="og:title" content="SoundLayers: Hintergrundgeräusche entfernen &amp; Stimme verbessern">
+<meta property="og:description" content="Hintergrundgeräusche aus Sprache entfernen, Sprecher auf eigene Spuren legen und Gesang von Musik trennen – mit KI direkt auf deinem Android-Handy, ohne Upload.">
+<meta property="og:image" content="https://soundlayers.app/assets/img/og.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SoundLayers: Hintergrundgeräusche entfernen &amp; Stimme verbessern">
+<meta name="twitter:description" content="Hintergrundgeräusche aus Sprache entfernen, Sprecher auf eigene Spuren legen und Gesang von Musik trennen – mit KI direkt auf deinem Android-Handy, ohne Upload.">
+<meta name="twitter:image" content="https://soundlayers.app/assets/img/og.jpg">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preload" as="image" href="/assets/img/screen-1.webp" fetchpriority="high">
+<style>:root {
+  color-scheme: dark;
+  --bg: #0b0c10; --card: #14161d; --ink: #eef0f6; --muted: #a2a8b8; --line: #262a36; --soft: #10121a;
+  --link: #7fdcc9; --grad: linear-gradient(135deg, #8b8dff, #4fd1c5); --on-brand: #0b0c10;
+  --btn-shadow: 0 8px 28px rgba(110,140,255,.30); --card-shadow: 0 14px 40px rgba(0,0,0,.45); --phone-shadow: 0 30px 70px rgba(0,0,0,.6);
+  --glass: rgba(11,12,16,.85); --radius: 18px;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hero-bg: radial-gradient(900px 520px at 5% -10%, rgba(120,110,255,.28) 0, transparent 60%), radial-gradient(800px 520px at 100% 10%, rgba(79,209,197,.20) 0, transparent 60%), #0b0c10;
+  --band: linear-gradient(135deg, #2b2a6b, #134e4a); --band-soft: linear-gradient(135deg, rgba(139,141,255,.16), rgba(79,209,197,.12)); --band-soft-2: linear-gradient(135deg, rgba(79,209,197,.14), rgba(139,141,255,.08));
+  --note-bg: rgba(250,204,21,.08); --note-line: rgba(250,204,21,.28); --stage: #07080b; --stage-ink: #8b8dff;
+}
+.top .get { background: var(--grad); color: var(--on-brand) !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+h1, h2 { font-family: var(--display); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 760px; }
+[hidden] { display: none !important; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: var(--glass); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.top nav { margin-left: auto; display: flex; gap: 20px; align-items: center; }
+.top nav a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
+.top nav a:hover { color: var(--link); }
+.top .get { white-space: nowrap; background: var(--ink); color: var(--bg) !important; padding: 8px 14px; border-radius: 999px; }
+.lang { font-size: .9rem; border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; background: var(--card); color: var(--ink); }
+@media (max-width: 860px) { .top nav .hide-sm, .top .lang { display: none; } .top nav { gap: 10px; } .top .get { padding: 7px 12px; font-size: .9rem; } }
+
+/* hero */
+.hero { background: var(--hero-bg); padding: 44px 0 60px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; margin: 16px 0 14px; }
+.hero .sub { font-size: 1.15rem; color: var(--muted); max-width: 560px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 26px; }
+.badge { display: inline-block; }
+.badge img { height: 54px; width: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 22px; border-radius: 12px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--grad); color: var(--on-brand); box-shadow: var(--btn-shadow); }
+.btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: .92rem; border-radius: 10px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.compat { margin-top: 14px; font-size: .88rem; color: var(--muted); }
+.qr { display: none; align-items: center; gap: 12px; margin-top: 22px; font-size: .88rem; color: var(--muted); }
+.qr img { width: 84px; height: 84px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 4px; }
+@media (min-width: 900px) and (hover: hover) { .qr { display: flex; } }
+.phones { position: relative; height: 580px; max-width: 470px; margin: 0 auto; width: 100%; }
+.phones img { position: absolute; width: 250px; border-radius: 30px; box-shadow: var(--phone-shadow); border: 1px solid var(--line); }
+.phones .p1 { left: 0; top: 0; z-index: 2; }
+.phones .p2 { right: 0; top: 60px; transform: rotate(4deg); }
+@media (max-width: 860px) {
+  .hero { padding: 22px 0 40px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .hero h1 { margin-top: 12px; }
+  .hero .sub { font-size: 1.02rem; }
+  .phones { height: 440px; max-width: 360px; }
+  .phones img { width: 190px; border-radius: 24px; }
+}
+
+/* sections */
+section { padding: 64px 0; }
+section.alt { background: var(--soft); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 14px; }
+h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 720px; margin-bottom: 28px; }
+.center { text-align: center; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+@media (max-width: 860px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card p { color: var(--muted); }
+.num { width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: var(--on-brand); display: grid; place-items: center; font-weight: 700; margin-bottom: 12px; }
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 14px; }
+.shots img:first-child { margin-left: auto; } .shots img:last-child { margin-right: auto; }
+.shots img { width: 220px; flex: 0 0 auto; border-radius: 26px; border: 1px solid var(--line); scroll-snap-align: center; box-shadow: var(--card-shadow); }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--link); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); margin-top: 8px; }
+.cta-band { background: var(--band); color: #fff; border-radius: 24px; padding: 40px 28px; text-align: center; }
+.cta-band p { opacity: .85; margin-bottom: 20px; }
+.cta-band .ctas { justify-content: center; }
+.cta-band .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.privacy-band { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px; }
+.privacy-band ul { list-style: none; display: grid; gap: 10px; }
+.privacy-band li { padding-left: 30px; position: relative; }
+.privacy-band li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font-size: .8rem; display: grid; place-items: center; font-weight: 700; }
+@media (max-width: 760px) { .privacy-band { grid-template-columns: 1fr; padding: 24px; } }
+
+/* gallery of real app designs */
+.tgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.tcard { margin: 0; text-decoration: none; color: var(--ink); }
+.tcard img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: var(--card-shadow); transition: transform .15s; border: 1px solid var(--line); }
+a.tcard:hover img { transform: translateY(-3px); }
+.tcard figcaption, .tcard span { display: block; font-size: .85rem; font-weight: 600; margin-top: 7px; text-align: center; }
+@media (max-width: 960px) { .tgrid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 560px) { .tgrid { grid-template-columns: repeat(3, 1fr); gap: 10px; } .tcard span { font-size: .78rem; } }
+
+/* cards with thumbnails */
+.ucards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 960px) { .ucards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ucards { grid-template-columns: 1fr; } }
+.ucards a { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-decoration: none; color: var(--ink); font-weight: 700; transition: border-color .2s; }
+.ucards a:hover { border-color: var(--link); }
+.ucards img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: 0 0 56px; }
+.ucards span span { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: 2px; }
+.brands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.brands a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink); font-weight: 700; transition: border-color .2s, transform .2s; }
+.brands a span { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.brands a:hover { border-color: var(--link); transform: translateY(-2px); }
+@media (max-width: 860px) { .brands { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .brands { grid-template-columns: 1fr; } }
+.quiz-band { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--band-soft); border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+.quiz-band p { color: var(--muted); }
+.quiz-band.b2 { background: var(--band-soft-2); }
+.grid2 > .quiz-band { flex-direction: column; align-items: flex-start; justify-content: space-between; }
+
+/* article pages */
+.article { padding: 36px 0 24px; }
+.crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 14px; }
+.crumbs a { color: var(--muted); }
+.article h1 { font-size: clamp(1.9rem, 4.4vw, 2.7rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; }
+.article .intro { font-size: 1.15rem; color: var(--muted); }
+.with-hero { display: grid; grid-template-columns: 1fr 200px; gap: 24px; align-items: center; }
+.art-hero { width: 200px; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: var(--card-shadow); border: 1px solid var(--line); }
+@media (max-width: 640px) { .with-hero { grid-template-columns: 1fr 92px; gap: 14px; align-items: start; } .art-hero { width: 92px; height: 92px; border-radius: 16px; margin-top: 34px; } .with-hero figcaption { display: none; } }
+.prose h2 { margin-top: 40px; font-size: 1.6rem; }
+.prose h3 { margin-top: 22px; }
+.prose p, .prose ul, .prose ol { margin: 12px 0; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin: 6px 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .95rem; }
+.prose th, .prose td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { background: var(--soft); }
+.table-scroll { overflow-x: auto; }
+.checks { list-style: none; padding: 0 !important; counter-reset: c; }
+.checks li { counter-increment: c; position: relative; padding: 14px 16px 14px 58px; border: 1px solid var(--line); border-radius: 14px; margin: 12px 0 !important; background: var(--card); }
+.checks li::before { content: counter(c); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+.checks li b { display: block; }
+.note-box { background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 14px; padding: 14px 16px; margin: 20px 0; font-size: .95rem; }
+.inline-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 28px 0; }
+.inline-cta p { flex: 1 1 260px; margin: 0 !important; font-weight: 600; }
+
+/* tools */
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--card-shadow); }
+.tool .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.tool label.f { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--muted); flex: 1 1 150px; }
+.tool select, .tool input[type=number], .tool input[type=color] { min-height: 44px; font: inherit; color: var(--ink); padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); width: 100%; }
+.tool input[type=color] { padding: 4px; }
+.tool input[type=range] { width: 100%; accent-color: var(--link); }
+.tool .stage { position: relative; background: var(--stage); border-radius: 16px; overflow: hidden; margin: 14px auto 0; display: grid; place-items: center; min-height: 260px; }
+.tool canvas { display: block; max-width: 100%; height: auto; }
+.tool .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stage-ink); font-weight: 600; text-align: center; padding: 20px; }
+.tool .msg { font-size: .9rem; color: var(--muted); margin-top: 10px; }
+.tool .hint { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+.layouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; margin-top: 14px; }
+.layouts button { aspect-ratio: 1; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); padding: 5px; cursor: pointer; }
+.layouts button[aria-pressed="true"] { border-color: var(--link); }
+.layouts svg { width: 100%; height: 100%; display: block; }
+.slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+.slides a { display: block; text-decoration: none; color: var(--muted); font-size: .8rem; text-align: center; }
+.slides img { width: 100%; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 4px; }
+.filebtn { position: relative; overflow: hidden; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.upsell { margin-top: 18px; padding: 18px; border-radius: 16px; background: var(--band-soft); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.upsell strong { flex: 1 1 260px; font-size: 1.02rem; }
+.qr-mini { display: none; align-items: center; gap: 10px; font-size: .82rem; color: var(--muted); }
+.qr-mini img { width: 72px; height: 72px; background: #fff; border-radius: 8px; padding: 3px; }
+@media (min-width: 900px) and (hover: hover) { .qr-mini { display: flex; } }
+.wave { width: 100%; height: 120px; display: block; background: var(--stage); border-radius: 12px; cursor: crosshair; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .88rem; color: var(--muted); margin-top: 10px; }
+.meta b { color: var(--ink); }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: .92rem; color: var(--muted); }
+footer .cols { display: flex; flex-wrap: wrap; gap: 28px 48px; justify-content: space-between; }
+footer ul { list-style: none; }
+footer li { margin: 6px 0; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--link); }
+footer .h { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+/* legal pages */
+.legal h2 { font-size: 1.25rem; margin-top: 28px; }
+.legal p { margin: 10px 0; color: var(--ink); }
+
+/* sticky mobile CTA */
+.sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: none; }
+.sticky-cta a { width: 100%; }
+@media (max-width: 760px) { .sticky-cta.show { display: block; } body { padding-bottom: 80px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "SoundLayers: AI Audio Editor", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "url": "https://soundlayers.app/de/", "downloadUrl": "https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers", "installUrl": "https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers", "image": "https://soundlayers.app/assets/img/icon-512.png", "screenshot": ["https://soundlayers.app/assets/img/screen-1.webp", "https://soundlayers.app/assets/img/screen-2.webp", "https://soundlayers.app/assets/img/screen-3.webp", "https://soundlayers.app/assets/img/screen-4.webp", "https://soundlayers.app/assets/img/screen-5.webp", "https://soundlayers.app/assets/img/screen-6.webp"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann SoundLayers Hintergrundgeräusche aus einer Sprachaufnahme entfernen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Voice Cleanup entfernt Verkehr, Wind, Regen, Brummen und Raumgeräusche aus Sprache. Du bekommst zwei echte Spuren, Enhanced Speech und Background Residual, und entscheidest selbst, wie viel von der Umgebung hörbar bleibt."}}, {"@type": "Question", "name": "Kann die App die Personen in einem Meeting oder Interview trennen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Speaker Layers legt für jede Person eine eigene Spur mit den Stellen an, an denen sie spricht, plus eine Hintergrundspur. Die Anzahl der Sprecher wird automatisch erkannt oder von dir festgelegt, und überlappende Stimmen lassen sich auseinanderziehen."}}, {"@type": "Question", "name": "Kann ich Gesang aus einem Song entfernen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Musiktrennung teilt einen Song auf deinem Handy in Vocals und Instrumental. Mit Vocal Remover bekommst du einen Karaoke-Track, mit Instrumental Focus rückst du die Band nach vorn."}}, {"@type": "Question", "name": "Funktioniert das auch mit Videos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Importiere ein Video oder nimm eines in der App auf, bearbeite den Ton und exportiere das Video mit dem bearbeiteten Ton. Das Bild bleibt unverändert und wird nicht neu kodiert."}}, {"@type": "Question", "name": "Wird mein Audio hochgeladen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die gesamte Verarbeitung läuft auf deinem Gerät. Es gibt kein Konto, und zum Bearbeiten brauchst du keine Internetverbindung."}}, {"@type": "Question", "name": "Was ist kostenlos und was ist Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Aufnahme, Import, Geräuscherkennung, DSP-Rauschunterdrückung, manueller EQ und M4A-Export sind kostenlos, und jedes KI-Preset kannst du an den ersten 30 Sekunden einer Aufnahme testen. Pro schaltet KI-Voice-Cleanup in voller Länge, Speaker Layers, Musiktrennung, Video-Export, WAV-Export, Dynamik und Fades frei."}}, {"@type": "Question", "name": "Gibt es eine iPhone-Version?", "acceptedAnswer": {"@type": "Answer", "text": "Diese Website behandelt die Android-App bei Google Play. Der kostenlose Gesangsentferner und der Audio-Schneider auf dieser Website funktionieren in jedem Browser."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SoundLayers", "url": "https://soundlayers.app/de/", "inLanguage": "de"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/de/"><img src="/assets/img/icon-64.png" alt="" width="32" height="32">SoundLayers</a>
+<nav><a class="hide-sm" href="/de/funktionen/">Funktionen</a>
+<a class="hide-sm" href="/de/anwendungen/">Anwendungen</a>
+<a class="hide-sm" href="/de/ratgeber/">Ratgeber</a>
+<a class="hide-sm" href="/de/gesang-entfernen/">Gesang entfernen (gratis)</a>
+<select class="lang" aria-label="Language"><option value="/">English</option><option value="/de/" selected>Deutsch</option><option value="/es/">Español</option><option value="/fr/">Français</option></select>
+<a class="get" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=de&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-nav-de" rel="noopener">App holen</a>
+</nav></div></header>
+<main>
+<section class="hero" data-hero><div class="wrap">
+<div>
+<span class="eyebrow">🎧 KI-Audio-Editor für Android, direkt auf dem Gerät</span>
+<h1>Jede Stimme sauber. Jedes Geräusch getrennt.</h1>
+<p class="sub">SoundLayers entfernt Verkehr, Wind und Raumhall aus Sprache, gibt jedem Sprecher eine eigene Spur und trennt Songs in Gesang und Instrumental. Die KI läuft auf deinem Handy: Nichts wird hochgeladen, jedes Werkzeug funktioniert offline.</p>
+<div class="ctas"><a class="badge" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=de&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-hero-de" rel="noopener"><img src="/assets/img/google-play-de.png" alt="Jetzt bei Google Play" width="171" height="54" style="height:54px;width:auto"></a><a class="btn btn-ghost" href="/de/gesang-entfernen/">Gesang entfernen</a></div>
+<p class="compat">Kostenlos bei Google Play · optionales Pro-Abo · Android-Smartphones · App auf Englisch</p>
+<div class="qr"><img src="/assets/img/qr-google-play.svg" alt="QR code" width="84" height="84" loading="lazy"><span>Mit der Handykamera scannen und die App holen</span></div>
+</div>
+<div class="media"><div class="phones">
+<img class="p1" src="/assets/img/screen-1.webp" alt="Voice Cleanup mit den Spuren Enhanced Speech und Background Residual und Before/After-Umschalter" width="640" height="1138" fetchpriority="high">
+<img class="p2" src="/assets/img/screen-2.webp" alt="Speaker Layers für ein Team-Meeting mit einer Spur pro Sprecher" width="640" height="1138">
+</div></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Echte Spuren statt nur ein Filter</h2><p class="lead">Jedes Werkzeug erzeugt Spuren, die du während der Wiedergabe stummschalten, solo hören und neu mischen kannst.</p>
+<div class="tgrid"><a class="tcard" href="/de/funktionen/stimme-verbessern/"><img src="/assets/img/thumb-voice-cleanup.webp" alt="Voice Cleanup" width="400" height="400" loading="lazy"><span>Voice Cleanup</span></a><a class="tcard" href="/de/funktionen/sprecher-trennen/"><img src="/assets/img/thumb-speakers.webp" alt="Speaker Layers" width="400" height="400" loading="lazy"><span>Speaker Layers</span></a><a class="tcard" href="/de/funktionen/gesang-und-musik-trennen/"><img src="/assets/img/thumb-music.webp" alt="Vocals &amp; Instrumental" width="400" height="400" loading="lazy"><span>Vocals &amp; Instrumental</span></a><a class="tcard" href="/de/funktionen/geraeusche-erkennen/"><img src="/assets/img/thumb-detection.webp" alt="Detected Sounds" width="400" height="400" loading="lazy"><span>Detected Sounds</span></a><a class="tcard" href="/de/funktionen/stimme-verbessern/"><img src="/assets/img/thumb-presets.webp" alt="Voice Focus" width="400" height="400" loading="lazy"><span>Voice Focus</span></a><a class="tcard" href="/de/funktionen/video-ton-verbessern/"><img src="/assets/img/thumb-export.webp" alt="Export Ready" width="400" height="400" loading="lazy"><span>Export Ready</span></a></div>
+<div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=de&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-gallery-de" rel="noopener">SoundLayers holen</a></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Funktionen</h2><p class="lead">Was jedes Werkzeug macht, zu welchen Aufnahmen es passt und wie du das beste Ergebnis bekommst.</p>
+<div class="ucards"><a href="/de/funktionen/stimme-verbessern/"><img src="/assets/img/thumb-voice-cleanup.webp" alt="" width="56" height="56" loading="lazy"><span>Stimme verbessern mit Voice Cleanup<span>Stimme verbessern mit KI auf dem Handy: Verkehr, Wind, Regen, Brummen und…</span></span></a><a href="/de/funktionen/sprecher-trennen/"><img src="/assets/img/thumb-speakers.webp" alt="" width="56" height="56" loading="lazy"><span>Sprecher trennen mit Speaker Layers<span>Sprecher in Aufnahmen trennen: Meetings, Interviews und Podcasts bekommen eine…</span></span></a><a href="/de/funktionen/ueberlappende-stimmen-trennen/"><img src="/assets/img/thumb-speakers.webp" alt="" width="56" height="56" loading="lazy"><span>Überlappende Stimmen trennen<span>Überlappende Stimmen trennen: Ein KI-Modell auf dem Handy zieht Stimmen…</span></span></a><a href="/de/funktionen/gesang-und-musik-trennen/"><img src="/assets/img/thumb-music.webp" alt="" width="56" height="56" loading="lazy"><span>Gesang und Musik trennen<span>Gesang und Musik trennen auf dem Handy: Songs in Vocals und Instrumental…</span></span></a><a href="/de/funktionen/geraeusche-erkennen/"><img src="/assets/img/thumb-detection.webp" alt="" width="56" height="56" loading="lazy"><span>Geräusche in Aufnahmen erkennen<span>Geräusche in Aufnahmen erkennen: Sprache, Musik, Fahrzeuge, Tiere, Natur und…</span></span></a><a href="/de/funktionen/video-ton-verbessern/"><img src="/assets/img/thumb-export.webp" alt="" width="56" height="56" loading="lazy"><span>Video-Ton verbessern<span>Video-Ton verbessern auf dem Handy: Rauschen und Störgeräusche aus Videos…</span></span></a><a href="/de/funktionen/audio-effekte-equalizer/"><img src="/assets/img/thumb-waveform.webp" alt="" width="56" height="56" loading="lazy"><span>Audio-Effekte: EQ, Kompressor, Gate und mehr<span>Audio-Effekte auf dem Handy richtig einsetzen: 5-Band-Equalizer, Hoch- und…</span></span></a><a href="/de/funktionen/audio-editor-offline/"><img src="/assets/img/thumb-presets.webp" alt="" width="56" height="56" loading="lazy"><span>Audio bearbeiten ohne Internet<span>Audio-Editor, der offline funktioniert: KI-Rauschentfernung, Sprechertrennung…</span></span></a></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Anwendungen</h2><p class="lead">Podcasts, Interviews, Meetings, windige Außenaufnahmen, Videos, Vorlesungen und Karaoke.</p>
+<div class="ucards"><a href="/de/anwendungen/podcast-ton-verbessern/"><img src="/assets/img/thumb-voice-cleanup.webp" alt="" width="56" height="56" loading="lazy"><span>Podcast-Ton verbessern<span>Podcast-Ton verbessern ohne Studio: Raumhall und Störgeräusche entfernen, Hosts…</span></span></a><a href="/de/anwendungen/interview-aufnehmen/"><img src="/assets/img/thumb-speakers.webp" alt="" width="56" height="56" loading="lazy"><span>Interviews mit dem Handy aufnehmen<span>Interview mit dem Handy aufnehmen und nachbearbeiten: Handy richtig platzieren,…</span></span></a><a href="/de/anwendungen/meeting-aufnahme/"><img src="/assets/img/thumb-speakers.webp" alt="" width="56" height="56" loading="lazy"><span>Meeting-Aufnahmen verständlich machen<span>Meeting-Aufnahme verbessern: leise Teilnehmer anheben, Klimaanlage und Raumhall…</span></span></a><a href="/de/anwendungen/windgeraeusche-entfernen/"><img src="/assets/img/thumb-voice-cleanup.webp" alt="" width="56" height="56" loading="lazy"><span>Windgeräusche entfernen<span>Windgeräusche aus Audio und Video entfernen: warum Wind so schwer zu filtern…</span></span></a><a href="/de/anwendungen/vlog-ton/"><img src="/assets/img/thumb-presets.webp" alt="" width="56" height="56" loading="lazy"><span>Besserer Ton für Vlogs und Handyvideos<span>Vlog-Ton verbessern: Stimme klar nach vorn holen, Verkehr und Wind reduzieren,…</span></span></a><a href="/de/anwendungen/vorlesung-aufnehmen/"><img src="/assets/img/thumb-detection.webp" alt="" width="56" height="56" loading="lazy"><span>Vorlesungen aufnehmen und verständlich machen<span>Vorlesung mit dem Handy aufnehmen und verständlich machen: Platz im Hörsaal…</span></span></a><a href="/de/anwendungen/karaoke-version-erstellen/"><img src="/assets/img/thumb-music.webp" alt="" width="56" height="56" loading="lazy"><span>Eigene Karaoke-Version erstellen<span>Karaoke-Version eines Songs erstellen: Gesang mit KI auf dem Handy entfernen,…</span></span></a></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Kostenlose Audio-Werkzeuge</h2>
+<div class="grid2" style="margin-top:20px">
+<div class="quiz-band"><div><h2>Gesang entfernen – kostenlos online</h2><p>Mach in deinem Browser schnell eine Karaoke-Version eines Stereo-Songs.</p></div><a class="btn btn-primary" href="/de/gesang-entfernen/">Gesang entfernen</a></div>
+<div class="quiz-band b2"><div><h2>Audio schneiden – kostenlos online</h2><p>Audiodatei schneiden, ein- und ausblenden, normalisieren und als WAV laden. Nichts wird hochgeladen.</p></div><a class="btn btn-primary" href="/de/audio-schneiden/">Audio schneiden</a></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Ratgeber</h2>
+<div class="brands" style="margin-top:20px"><a href="/de/ratgeber/hintergrundgeraeusche-entfernen/">Hintergrundgeräusche entfernen: der Ratgeber<span>Hintergrundgeräusche aus Aufnahmen entfernen: welche Störgeräusche sich gut filtern…</span></a><a href="/de/ratgeber/m4a-oder-wav/">M4A oder WAV: Welches Format wann?<span>M4A oder WAV: Unterschiede bei Qualität, Dateigröße und Kompatibilität verständlich…</span></a><a href="/de/ratgeber/besser-aufnehmen-mit-dem-handy/">Bessere Tonaufnahmen mit dem Handy<span>Bessere Tonaufnahmen mit dem Handy: Abstand, Raum, Mikrofonposition, Wind und Pegel.…</span></a><a href="/de/ratgeber/ki-vs-rauschunterdrueckung/">KI-Stimmbereinigung vs. klassische Rauschunterdrückung<span>KI-Stimmbereinigung oder klassische Rauschunterdrückung? Wie beide Verfahren arbeiten, wo…</span></a><a href="/de/ratgeber/audio-datenschutz-offline/">Datenschutz bei der Audiobearbeitung<span>Audio datenschutzfreundlich bearbeiten: warum Uploads bei KI-Tools ein Risiko sind, was…</span></a></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>So funktioniert&#x27;s</h2>
+<div class="grid3" style="margin-top:24px"><div class="card"><div class="num">1</div><h3>Importieren oder aufnehmen</h3><p>Öffne Audio oder Video aus deinen Dateien oder der Galerie, oder nimm Audio und Video direkt in der App auf.</p></div><div class="card"><div class="num">2</div><h3>Preset wählen</h3><p>Clean Voice, Podcast Voice, Outdoor Recording, Voice Focus, Speaker Layers oder Musiktrennung.</p></div><div class="card"><div class="num">3</div><h3>Echte Spuren erhalten</h3><p>Enhanced Speech und Background Residual, eine Spur pro Sprecher oder Vocals und Instrumental.</p></div><div class="card"><div class="num">4</div><h3>Beim Abspielen mischen</h3><p>Jede Spur stummschalten, solo hören und anpassen, Before und After vergleichen, EQ, Gate oder Kompressor hinzufügen.</p></div><div class="card"><div class="num">5</div><h3>Exportieren</h3><p>Als M4A oder verlustfreies WAV speichern, oder als Video mit bearbeitetem Ton. Jeder Export wird geprüft.</p></div></div>
+<h2 style="margin-top:56px">Das bekommst du</h2>
+<div class="grid3" style="margin-top:24px"><div class="card"><h3>Voice Cleanup</h3><p>Entfernt Verkehr, Wind, Regen, Brummen und Raumgeräusche mit einem Vollband-KI-Modell bei 48 kHz.</p></div><div class="card"><h3>Speaker Layers</h3><p>Eine Spur pro Person in Meetings, Interviews und Podcasts, plus eine Hintergrundspur.</p></div><div class="card"><h3>Überlappende Stimmen</h3><p>Wenn Menschen gleichzeitig sprechen, trennt ein Modell auf dem Gerät die Stimmen voneinander.</p></div><div class="card"><h3>Musiktrennung</h3><p>Vocals und Instrumental auf dem Handy, für Karaoke-Tracks oder Instrumental Focus.</p></div><div class="card"><h3>Geräuscherkennung</h3><p>Sprache, Musik, Fahrzeuge, Tiere, Natur und Alltagsgeräusche als Marker auf der Zeitleiste.</p></div><div class="card"><h3>Pro-Bearbeitung</h3><p>5-Band-EQ, Hoch- und Tiefpassfilter, Noise Gate, Kompressor, Limiter und Fades.</p></div></div>
+<h2 style="margin-top:56px" class="center">Einblick in die App</h2>
+<div class="shots"><img src="/assets/img/screen-1.webp" alt="Voice Cleanup mit den Spuren Enhanced Speech und Background Residual und Before/After-Umschalter" width="640" height="1138" loading="lazy"><img src="/assets/img/screen-2.webp" alt="Speaker Layers für ein Team-Meeting mit einer Spur pro Sprecher" width="640" height="1138" loading="lazy"><img src="/assets/img/screen-3.webp" alt="Musiktrennung in die Spuren Vocals und Instrumental" width="640" height="1138" loading="lazy"><img src="/assets/img/screen-4.webp" alt="Detected Sounds-Marker wie Speech auf der Zeitleiste und Presets" width="640" height="1138" loading="lazy"><img src="/assets/img/screen-5.webp" alt="Details zum Preset Voice Focus: Modell, erzeugte Spuren, geschätzte Dauer und Gerät" width="640" height="1138" loading="lazy"><img src="/assets/img/screen-6.webp" alt="Export Ready-Bestätigung nach einem geprüften Export" width="640" height="1138" loading="lazy"></div>
+</div></section>
+
+<section class="alt"><div class="wrap"><div class="privacy-band">
+<div><h2>Datenschutz von Anfang an</h2><p style="color:var(--muted)">Deine Aufnahmen bleiben auf deinem Gerät. SoundLayers sammelt keine Daten und braucht zum Bearbeiten keine Internetverbindung.</p></div>
+<ul><li>Die KI läuft komplett auf deinem Handy</li><li>Kein Upload, kein Konto</li><li>Jedes Werkzeug funktioniert offline</li><li>Keine Werbung, keine Analyse, kein Tracking</li></ul>
+</div></div></section>
+
+<section id="faq"><div class="wrap narrow"><h2>Häufige Fragen</h2><div class="faq"><details><summary>Kann SoundLayers Hintergrundgeräusche aus einer Sprachaufnahme entfernen?</summary><p>Ja. Voice Cleanup entfernt Verkehr, Wind, Regen, Brummen und Raumgeräusche aus Sprache. Du bekommst zwei echte Spuren, Enhanced Speech und Background Residual, und entscheidest selbst, wie viel von der Umgebung hörbar bleibt.</p></details><details><summary>Kann die App die Personen in einem Meeting oder Interview trennen?</summary><p>Ja. Speaker Layers legt für jede Person eine eigene Spur mit den Stellen an, an denen sie spricht, plus eine Hintergrundspur. Die Anzahl der Sprecher wird automatisch erkannt oder von dir festgelegt, und überlappende Stimmen lassen sich auseinanderziehen.</p></details><details><summary>Kann ich Gesang aus einem Song entfernen?</summary><p>Ja. Die Musiktrennung teilt einen Song auf deinem Handy in Vocals und Instrumental. Mit Vocal Remover bekommst du einen Karaoke-Track, mit Instrumental Focus rückst du die Band nach vorn.</p></details><details><summary>Funktioniert das auch mit Videos?</summary><p>Ja. Importiere ein Video oder nimm eines in der App auf, bearbeite den Ton und exportiere das Video mit dem bearbeiteten Ton. Das Bild bleibt unverändert und wird nicht neu kodiert.</p></details><details><summary>Wird mein Audio hochgeladen?</summary><p>Nein. Die gesamte Verarbeitung läuft auf deinem Gerät. Es gibt kein Konto, und zum Bearbeiten brauchst du keine Internetverbindung.</p></details><details><summary>Was ist kostenlos und was ist Pro?</summary><p>Aufnahme, Import, Geräuscherkennung, DSP-Rauschunterdrückung, manueller EQ und M4A-Export sind kostenlos, und jedes KI-Preset kannst du an den ersten 30 Sekunden einer Aufnahme testen. Pro schaltet KI-Voice-Cleanup in voller Länge, Speaker Layers, Musiktrennung, Video-Export, WAV-Export, Dynamik und Fades frei.</p></details><details><summary>Gibt es eine iPhone-Version?</summary><p>Diese Website behandelt die Android-App bei Google Play. Der kostenlose Gesangsentferner und der Audio-Schneider auf dieser Website funktionieren in jedem Browser.</p></details></div></div></section>
+<section><div class="wrap"><div class="cta-band">
+<h2>Bereit, den Unterschied zu hören?</h2><p>Saubere Stimmen, Sprecherspuren und Musiktrennung, alles auf deinem Handy.</p>
+<div class="ctas"><a class="badge" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=de&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-bottom-de" rel="noopener"><img src="/assets/img/google-play-de.png" alt="Jetzt bei Google Play" width="171" height="54" style="height:54px;width:auto"></a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap cols">
+<div><div class="h">App</div><ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=de&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-footer-de" rel="noopener">Google Play</a></li>
+<li><a href="/de/gesang-entfernen/">Gesang entfernen – kostenlos online</a></li>
+<li><a href="/de/audio-schneiden/">Audio schneiden – kostenlos online</a></li>
+</ul>
+<div class="h" style="margin-top:14px">Sprache</div><ul><li><a href="/" hreflang="en">English</a></li><li><a href="/de/" hreflang="de">Deutsch</a></li><li><a href="/es/" hreflang="es">Español</a></li><li><a href="/fr/" hreflang="fr">Français</a></li></ul></div>
+<div><div class="h">Funktionen</div><ul><li><a href="/de/funktionen/stimme-verbessern/">Stimme verbessern mit Voice Cleanup</a></li><li><a href="/de/funktionen/sprecher-trennen/">Sprecher trennen mit Speaker Layers</a></li><li><a href="/de/funktionen/ueberlappende-stimmen-trennen/">Überlappende Stimmen trennen</a></li><li><a href="/de/funktionen/gesang-und-musik-trennen/">Gesang und Musik trennen</a></li><li><a href="/de/funktionen/geraeusche-erkennen/">Geräusche in Aufnahmen erkennen</a></li><li><a href="/de/funktionen/video-ton-verbessern/">Video-Ton verbessern</a></li><li><a href="/de/funktionen/audio-effekte-equalizer/">Audio-Effekte: EQ, Kompressor, Gate und mehr</a></li><li><a href="/de/funktionen/audio-editor-offline/">Audio bearbeiten ohne Internet</a></li></ul></div>
+<div><div class="h">Anwendungen & Ratgeber</div><ul><li><a href="/de/anwendungen/podcast-ton-verbessern/">Podcast-Ton verbessern</a></li><li><a href="/de/anwendungen/interview-aufnehmen/">Interviews mit dem Handy aufnehmen</a></li><li><a href="/de/anwendungen/meeting-aufnahme/">Meeting-Aufnahmen verständlich machen</a></li><li><a href="/de/anwendungen/windgeraeusche-entfernen/">Windgeräusche entfernen</a></li><li><a href="/de/anwendungen/vlog-ton/">Besserer Ton für Vlogs und Handyvideos</a></li><li><a href="/de/anwendungen/vorlesung-aufnehmen/">Vorlesungen aufnehmen und verständlich machen</a></li><li><a href="/de/anwendungen/karaoke-version-erstellen/">Eigene Karaoke-Version erstellen</a></li><li><a href="/de/ratgeber/hintergrundgeraeusche-entfernen/">Hintergrundgeräusche entfernen: der Ratgeber</a></li><li><a href="/de/ratgeber/m4a-oder-wav/">M4A oder WAV: Welches Format wann?</a></li><li><a href="/de/ratgeber/besser-aufnehmen-mit-dem-handy/">Bessere Tonaufnahmen mit dem Handy</a></li><li><a href="/de/ratgeber/ki-vs-rauschunterdrueckung/">KI-Stimmbereinigung vs. klassische Rauschunterdrückung</a></li><li><a href="/de/ratgeber/audio-datenschutz-offline/">Datenschutz bei der Audiobearbeitung</a></li></ul></div>
+<div><div class="h">Rechtliches</div><ul>
+<li><a href="/privacy-policy/">Datenschutzerklärung</a></li>
+<li><a href="/terms-of-use/">Nutzungsbedingungen</a></li>
+<li><a href="mailto:support@asilarslan.com">Support</a></li></ul>
+<p style="margin-top:12px">© 2026 SoundLayers</p>
+<p style="margin-top:8px;max-width:260px;font-size:.82rem">Die Ergebnisse hängen von der Aufnahme ab; kein Werkzeug kann garantieren, dass ein Geräusch vollständig entfernt oder isoliert wird. Bearbeite nur Audio, für das du die Rechte hast.</p></div>
+</div></footer>
+<div class="sticky-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.asilarslan.soundlayers&hl=de&referrer=utm_source%3Dwebsite%26utm_medium%3Dweb%26utm_campaign%3Dweb-sticky-de" rel="noopener">SoundLayers holen</a></div>
+<script src="/assets/site.js?v=d6187268" defer></script>
+</body>
+</html>

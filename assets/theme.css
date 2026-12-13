@@ -1,0 +1,12 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c10; --card: #14161d; --ink: #eef0f6; --muted: #a2a8b8; --line: #262a36; --soft: #10121a;
+  --link: #7fdcc9; --grad: linear-gradient(135deg, #8b8dff, #4fd1c5); --on-brand: #0b0c10;
+  --btn-shadow: 0 8px 28px rgba(110,140,255,.30); --card-shadow: 0 14px 40px rgba(0,0,0,.45); --phone-shadow: 0 30px 70px rgba(0,0,0,.6);
+  --glass: rgba(11,12,16,.85); --radius: 18px;
+  --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hero-bg: radial-gradient(900px 520px at 5% -10%, rgba(120,110,255,.28) 0, transparent 60%), radial-gradient(800px 520px at 100% 10%, rgba(79,209,197,.20) 0, transparent 60%), #0b0c10;
+  --band: linear-gradient(135deg, #2b2a6b, #134e4a); --band-soft: linear-gradient(135deg, rgba(139,141,255,.16), rgba(79,209,197,.12)); --band-soft-2: linear-gradient(135deg, rgba(79,209,197,.14), rgba(139,141,255,.08));
+  --note-bg: rgba(250,204,21,.08); --note-line: rgba(250,204,21,.28); --stage: #07080b; --stage-ink: #8b8dff;
+}
+.top .get { background: var(--grad); color: var(--on-brand) !important; }
